@@ -1,0 +1,44 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * Copyright (c) 2024, Xilin Wu <wuxilin123@gmail.com>
+ * Copyright (c) 2024, ASUS Vivobook 16 X1607QA contributors
+ */
+
+/dts-v1/;
+
+#include "purwa.dtsi"
+#include "x1-asus-vivobook-s16.dtsi"
+
+/delete-node/ &pmc8380_6;
+/delete-node/ &pmc8380_6_thermal;
+
+/ {
+	model = "ASUS Vivobook 16 X1607QA (X1-26-100)";
+	compatible = "asus,vivobook-s16-x1p", "lenovo,thinkpad-t14s", "qcom,x1p42100";
+	chassis-type = "laptop";
+};
+
+&gpu_zap_shader {
+	firmware-name = "qcom/x1p42100/ASUSTeK/vivobook-s16/qcdxkmsucpurwa.mbn";
+};
+
+//&iris {
+//	firmware-name = "qcom/x1p42100/ASUSTeK/vivobook-s16/qcvss8380.mbn";
+//
+//	status = "okay";
+//};
+
+&remoteproc_adsp {
+	firmware-name = "qcom/x1p42100/ASUSTeK/vivobook-s16/qcadsp8380.mbn",
+			"qcom/x1p42100/ASUSTeK/vivobook-s16/adsp_dtbs.elf";
+
+	status = "okay";
+};
+
+&remoteproc_cdsp {
+	firmware-name = "qcom/x1p42100/ASUSTeK/vivobook-s16/qccdsp8380.mbn",
+			"qcom/x1p42100/ASUSTeK/vivobook-s16/cdsp_dtbs.elf";
+
+	status = "okay";
+};
